@@ -1,0 +1,153 @@
+<div class="container-fluid mt-4">
+  <div class="row mb-4">
+    <div class="col-12 col-md-6">
+      <h1>Resultados de Laboratorio</h1>
+      <p class="text-muted">{{ isAdmin ? 'Gestión de todos los resultados' : 'Mis resultados médicos' }}</p>
+    </div>
+    <div class="col-12 col-md-6 text-md-end">
+      <button *ngIf="isAdmin" class="btn btn-primary" (click)="openCreateModal()">
+        <i class="bi bi-plus-circle me-2"></i>Nuevo Resultado
+      </button>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="row mb-4">
+    <div class="col-12 col-md-4">
+      <select class="form-select" (change)="filterByStatus($any($event.target).value)">
+        <option *ngFor="let status of statuses" [value]="status">
+          {{ status === 'Todos' ? 'Todos los estados' : status | titlecase }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Tabla de Resultados -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <div *ngIf="filteredResults.length === 0" class="alert alert-info">
+            No se encontraron resultados.
+          </div>
+
+          <div *ngIf="filteredResults.length > 0" class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th *ngIf="isAdmin">Paciente</th>
+                  <th>Laboratorio</th>
+                  <th>Fecha</th>
+                  <th>Resultado</th>
+                  <th>Rango Normal</th>
+                  <th>Estado</th>
+                  <th>Observaciones</th>
+                  <th *ngIf="isAdmin">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let result of filteredResults">
+                  <td *ngIf="isAdmin">{{ result.userName }}</td>
+                  <td>{{ result.labName }}</td>
+                  <td>{{ result.testDate | date:'dd/MM/yyyy HH:mm' }}</td>
+                  <td><strong>{{ result.resultValue }}</strong></td>
+                  <td class="text-muted small">{{ result.normalRange }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="getStatusBadgeClass(result.status)">
+                      {{ result.status | titlecase }}
+                    </span>
+                  </td>
+                  <td>{{ result.observations || '-' }}</td>
+                  <td *ngIf="isAdmin">
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" (click)="openEditModal(result)" title="Editar">
+                        <i class="bi bi-pencil"></i>
+                      </button>
+                      <button 
+                        *ngIf="result.status === 'completado'" 
+                        class="btn btn-outline-success" 
+                        (click)="updateStatus(result, 'revisado')"
+                        title="Marcar como revisado">
+                        <i class="bi bi-check-circle"></i>
+                      </button>
+                      <button class="btn btn-outline-danger" (click)="deleteResult(result)" title="Eliminar">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para Crear/Editar -->
+<div class="modal" [class.show]="showModal" [style.display]="showModal ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editingResult ? 'Editar' : 'Nuevo' }} Resultado</h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+      <form [formGroup]="resultForm" (ngSubmit)="onSubmit()">
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Paciente</label>
+              <select class="form-select" formControlName="userId">
+                <option value="">Seleccione un paciente</option>
+                <option *ngFor="let user of users" [value]="user.id">
+                  {{ user.username }}
+                </option>
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Laboratorio</label>
+              <select class="form-select" formControlName="labId">
+                <option value="">Seleccione un laboratorio</option>
+                <option *ngFor="let lab of labs" [value]="lab.id">
+                  {{ lab.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Fecha del Examen</label>
+              <input type="datetime-local" class="form-control" formControlName="testDate">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Estado</label>
+              <select class="form-select" formControlName="status">
+                <option value="pendiente">Pendiente</option>
+                <option value="completado">Completado</option>
+                <option value="revisado">Revisado</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Valor del Resultado</label>
+            <textarea class="form-control" formControlName="resultValue" rows="2"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Rango Normal</label>
+            <input type="text" class="form-control" formControlName="normalRange">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Observaciones</label>
+            <textarea class="form-control" formControlName="observations" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="resultForm.invalid">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade" [class.show]="showModal" *ngIf="showModal"></div>

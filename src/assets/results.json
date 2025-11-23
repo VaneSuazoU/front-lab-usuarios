@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "userId": 2,
+    "labId": 1,
+    "testDate": "2025-06-10T08:30:00Z",
+    "resultValue": "Glóbulos Rojos: 4.8 M/μL, Glóbulos Blancos: 7200/μL",
+    "normalRange": "GR: 4.5-5.9 M/μL, GB: 4500-11000/μL",
+    "status": "completado",
+    "observations": "Valores dentro de parámetros normales"
+  },
+  {
+    "id": 2,
+    "userId": 2,
+    "labId": 2,
+    "testDate": "2025-06-15T09:00:00Z",
+    "resultValue": "Colesterol Total: 195 mg/dL, Triglicéridos: 140 mg/dL",
+    "normalRange": "Col. Total: <200 mg/dL, Triglicéridos: <150 mg/dL",
+    "status": "revisado",
+    "observations": "Valores normales, mantener dieta saludable"
+  },
+  {
+    "id": 3,
+    "userId": 3,
+    "labId": 3,
+    "testDate": "2025-07-01T07:45:00Z",
+    "resultValue": "Glucosa: 102 mg/dL",
+    "normalRange": "70-100 mg/dL en ayunas",
+    "status": "completado",
+    "observations": "Ligeramente elevado, control en 3 meses"
+  },
+  {
+    "id": 4,
+    "userId": 3,
+    "labId": 4,
+    "testDate": "2025-07-01T07:45:00Z",
+    "resultValue": "Creatinina: 0.9 mg/dL",
+    "normalRange": "0.6-1.2 mg/dL",
+    "status": "revisado",
+    "observations": "Función renal normal"
+  },
+  {
+    "id": 5,
+    "userId": 5,
+    "labId": 5,
+    "testDate": "2025-08-12T10:15:00Z",
+    "resultValue": "TSH: 2.5 μUI/mL",
+    "normalRange": "0.4-4.0 μUI/mL",
+    "status": "completado",
+    "observations": "Función tiroidea normal"
+  },
+  {
+    "id": 6,
+    "userId": 5,
+    "labId": 6,
+    "testDate": "2025-09-05T08:00:00Z",
+    "resultValue": "pH: 6.0, Densidad: 1.020, Proteínas: Negativo",
+    "normalRange": "pH: 4.5-8.0, Densidad: 1.010-1.030",
+    "status": "pendiente",
+    "observations": "Análisis en proceso de validación"
+  },
+  {
+    "id": 7,
+    "userId": 2,
+    "labId": 8,
+    "testDate": "2025-10-20T09:30:00Z",
+    "resultValue": "GOT: 28 U/L, GPT: 32 U/L",
+    "normalRange": "GOT: 5-40 U/L, GPT: 7-56 U/L",
+    "status": "revisado",
+    "observations": "Función hepática normal"
+  },
+  {
+    "id": 8,
+    "userId": 3,
+    "labId": 1,
+    "testDate": "2025-11-01T08:15:00Z",
+    "resultValue": "Hemoglobina: 14.2 g/dL, Hematocrito: 42%",
+    "normalRange": "Hb: 13-17 g/dL, Hto: 40-50%",
+    "status": "completado",
+    "observations": "Sin alteraciones detectadas"
+  }
+]

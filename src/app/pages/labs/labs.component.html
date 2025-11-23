@@ -1,0 +1,86 @@
+<div class="container-fluid mt-4">
+  <div class="row mb-4">
+    <div class="col-12 col-md-6">
+      <h1>Catálogo de Laboratorios</h1>
+      <p class="text-muted">Exámenes médicos disponibles</p>
+    </div>
+    <div class="col-12 col-md-6 text-md-end">
+      <button *ngIf="isAdmin" class="btn btn-primary" (click)="openCreateModal()">
+        <i class="bi bi-plus-circle me-2"></i>Nuevo Laboratorio
+      </button>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input 
+          type="text" 
+          class="form-control" 
+          placeholder="Buscar por nombre o dirección..."
+          (input)="onSearch($event)">
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista de Laboratorios -->
+  <div class="row g-3">
+    <div class="col-12" *ngIf="filteredLabs.length === 0">
+      <div class="alert alert-info">
+        No se encontraron laboratorios con los filtros aplicados.
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let lab of filteredLabs">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="card-title mb-0">{{ lab.name }}</h5>
+          </div>
+          <p class="text-muted mb-3">
+            <i class="bi bi-geo-alt"></i> {{ lab.address }}
+          </p>
+          <div class="d-flex justify-content-end" *ngIf="isAdmin">
+            <button class="btn btn-sm btn-outline-primary me-1" (click)="openEditModal(lab)">
+              <i class="bi bi-pencil"></i> Editar
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="deleteLab(lab)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para Crear/Editar -->
+<div class="modal" [class.show]="showModal" [style.display]="showModal ? 'block' : 'none'" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ editingLab ? 'Editar' : 'Nuevo' }} Laboratorio</h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+      <form [formGroup]="labForm" (ngSubmit)="onSubmit()">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" class="form-control" formControlName="name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Dirección</label>
+            <input type="text" class="form-control" formControlName="address" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="labForm.invalid">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop fade" [class.show]="showModal" *ngIf="showModal"></div>

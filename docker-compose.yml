@@ -1,0 +1,60 @@
+version: '3.9'
+
+services:
+  frontend:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: lab-frontend
+    ports:
+      - "4200:80"
+    restart: unless-stopped
+    networks:
+      - lab-net
+    depends_on:
+      - ms-usuarios
+      - ms-laboratorio
+
+  ms-usuarios:
+    build:
+      context: ../microservicio-usuarios
+      dockerfile: Dockerfile
+    image: ms-usuarios:latest
+    container_name: ms-usuarios
+    environment:
+      - SERVER_PORT=8081
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+    networks:
+      - lab-net
+    healthcheck:
+      test: ["CMD", "bash", "-c", "curl -sf http://localhost:8081/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  ms-laboratorio:
+    build:
+      context: ../microservicio_laboratorio
+      dockerfile: Dockerfile
+    image: ms-laboratorio:latest
+    container_name: ms-laboratorio
+    environment:
+      - SERVER_PORT=8082
+    ports:
+      - "8082:8082"
+    restart: unless-stopped
+    networks:
+      - lab-net
+    healthcheck:
+      test: ["CMD", "bash", "-c", "curl -sf http://localhost:8082/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+networks:
+  lab-net:
+    driver: bridge
