@@ -25,7 +25,11 @@ export class RegisterComponent {
   ) {
     this.registerForm = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(30)]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', [
+        Validators.required,
+        Validators.minLength(6),
+        Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/)
+      ]],
       confirmPassword: ['', [Validators.required]],
       role: ['VIEWER', [Validators.required]]
     }, { validators: this.passwordMatchValidator });

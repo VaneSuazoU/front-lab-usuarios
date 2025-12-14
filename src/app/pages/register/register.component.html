@@ -46,7 +46,9 @@
               <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
                 <div *ngIf="f['password'].errors['required']">La contraseña es requerida</div>
                 <div *ngIf="f['password'].errors['minlength']">Mínimo 6 caracteres</div>
+                <div *ngIf="f['password'].errors['pattern']">Debe incluir mayúscula, minúscula y número</div>
               </div>
+              <small class="text-muted d-block">Reglas: mínimo 6 caracteres, 1 mayúscula, 1 minúscula, 1 número</small>
             </div>
 
             <div class="mb-3">

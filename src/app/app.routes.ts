@@ -42,6 +42,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
     canMatch: [authMatchGuard]
   },
+  {
+    path: 'users',
+    loadComponent: () => import('./pages/users/users.component').then(m => m.UsersComponent),
+    canActivate: [authGuard, adminGuard],
+    canMatch: [authMatchGuard]
+  },
 
   // Rutas por defecto y wildcard
   {
