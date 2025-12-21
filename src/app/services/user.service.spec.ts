@@ -75,6 +75,9 @@ describe('UserService', () => {
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newUser);
     req.flush(createdUser);
+
+    const reloadReq = httpMock.expectOne('/api/users');
+    reloadReq.flush([createdUser]);
   });
 
   it('should update user', (done) => {
@@ -88,6 +91,9 @@ describe('UserService', () => {
     const req = httpMock.expectOne('/api/users/1');
     expect(req.request.method).toBe('PUT');
     req.flush(updatedUser);
+
+    const reloadReq = httpMock.expectOne('/api/users');
+    reloadReq.flush([updatedUser]);
   });
 
   it('should delete user', (done) => {
@@ -99,6 +105,9 @@ describe('UserService', () => {
     const req = httpMock.expectOne('/api/users/1');
     expect(req.request.method).toBe('DELETE');
     req.flush(null);
+
+    const reloadReq = httpMock.expectOne('/api/users');
+    reloadReq.flush([]);
   });
 
   it('should have users$ observable', (done) => {
@@ -120,5 +129,57 @@ describe('UserService', () => {
 
     const req = httpMock.expectOne('/api/users');
     req.error(new ProgressEvent('Network error'), { status: 500, statusText: 'Server Error' });
+  });
+
+  it('should propagate error on getById', (done) => {
+    service.getById(99).subscribe({
+      next: () => fail('should fail'),
+      error: err => {
+        expect(err.status).toBe(404);
+        done();
+      }
+    });
+
+    const req = httpMock.expectOne('/api/users/99');
+    req.flush('not found', { status: 404, statusText: 'Not Found' });
+  });
+
+  it('should propagate error on create', (done) => {
+    service.create({ username: 'x', password: 'x', role: 'VIEWER' }).subscribe({
+      next: () => fail('should fail'),
+      error: err => {
+        expect(err.status).toBe(400);
+        done();
+      }
+    });
+
+    const req = httpMock.expectOne('/api/users');
+    req.flush('bad', { status: 400, statusText: 'Bad Request' });
+  });
+
+  it('should propagate error on update', (done) => {
+    service.update(1, { username: 'err' }).subscribe({
+      next: () => fail('should fail'),
+      error: err => {
+        expect(err.status).toBe(500);
+        done();
+      }
+    });
+
+    const req = httpMock.expectOne('/api/users/1');
+    req.flush('server', { status: 500, statusText: 'Server Error' });
+  });
+
+  it('should propagate error on delete', (done) => {
+    service.delete(2).subscribe({
+      next: () => fail('should fail'),
+      error: err => {
+        expect(err.status).toBe(503);
+        done();
+      }
+    });
+
+    const req = httpMock.expectOne('/api/users/2');
+    req.flush('down', { status: 503, statusText: 'Service Unavailable' });
   });
 });
