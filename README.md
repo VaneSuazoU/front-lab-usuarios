@@ -1,5 +1,3 @@
-docker build -t lab-usuarios-frontend .
-docker run -p 4200:80 lab-usuarios-frontend
 # Sistema de Gestión de Laboratorios
 
 Aplicación Angular para gestionar usuarios, laboratorios y resultados. Se conecta a dos microservicios Spring Boot (usuarios y laboratorios/resultados) y usa una base de datos autorizada distinta de Oracle.
